@@ -1,0 +1,11 @@
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+
+*.obj
+*.pdb
+*.exp
+*.ilk
+*.sarif
