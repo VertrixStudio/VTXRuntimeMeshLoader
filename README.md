@@ -4,7 +4,7 @@ VTX Runtime Mesh Loader imports triangle-based static mesh geometry from externa
 
 ## Documentation
 
-See the [Blueprint Usage Guide](Docs/USAGE.md) for installation notes, path examples, Blueprint flows, directory-loading settings, error handling, and performance guidance.
+See the [Chinese Blueprint Usage Guide](Docs/USAGE.zh-CN.md) for installation notes, path examples, Blueprint flows, directory-loading settings, error handling, and performance guidance.
 
 ## Blueprint API
 
