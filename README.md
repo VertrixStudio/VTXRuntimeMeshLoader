@@ -2,6 +2,10 @@
 
 VTX Runtime Mesh Loader imports triangle-based static mesh geometry from external files at runtime on Win64. It targets Unreal Engine 5.3 through 5.8 and uses the official Assimp 6.0.5 Win64 DLL.
 
+## Documentation
+
+See the [Blueprint Usage Guide](Docs/USAGE.md) for installation notes, path examples, Blueprint flows, directory-loading settings, error handling, and performance guidance.
+
 ## Blueprint API
 
 - `Load Runtime Mesh Async` performs file IO, Assimp import, and geometry conversion on the thread pool. `On File Loaded` and `On File Failed` execute on the game thread.
