@@ -64,8 +64,9 @@ D:/MyProject/Content/RuntimeModels/Example/model.obj
 
 文件读取、Assimp 解析和几何数据转换会在线程池中执行。完成事件会回到游戏线程，因此可以在事件中安全地操作 Actor 和组件。
 
-<!-- 截图占位：Images/load-runtime-mesh-async.png -->
-<!-- 后续添加：![异步加载单个模型](Images/load-runtime-mesh-async.png) -->
+![Load Runtime Mesh Async 节点](Images/load-runtime-mesh-async.png)
+
+*`Load Runtime Mesh Async` 提供成功、失败两个执行输出，并通过 `Result` 返回完整加载结果。*
 
 ### 异步结果事件
 
@@ -80,8 +81,9 @@ D:/MyProject/Content/RuntimeModels/Example/model.obj
 
 同步接口适用于小文件、调试工具或明确允许阻塞的流程。不要在正常游戏流程中用它加载大型模型，否则可能造成明显卡顿。
 
-<!-- 截图占位：Images/load-runtime-mesh-sync.png -->
-<!-- 后续添加：![同步加载单个模型](Images/load-runtime-mesh-sync.png) -->
+![Load Runtime Mesh Sync 节点](Images/load-runtime-mesh-sync.png)
+
+*`Load Runtime Mesh Sync` 会等待加载完成，并通过 `Return Value` 直接返回加载结果。*
 
 ## 创建 Procedural Mesh Section
 
@@ -100,9 +102,6 @@ D:/MyProject/Content/RuntimeModels/Example/model.obj
 
 可选的逐顶点数组始终会补齐到顶点数量。源文件缺少数据时，插件会提供零 UV、白色顶点色和默认切线。
 
-<!-- 截图占位：Images/create-mesh-sections.png -->
-<!-- 后续添加：![创建 Procedural Mesh Section](Images/create-mesh-sections.png) -->
-
 ### 一个文件中包含多个 Mesh
 
 即使只加载一个 OBJ、FBX 或其他格式文件，`Result.Meshes` 也可能包含多个元素。可以把每个元素创建为一个独立 Section；如果需要保留源文件节点层级中的独立变换，则应为不同 Mesh 创建独立的组件或 Actor。
@@ -119,17 +118,15 @@ D:/MyProject/Content/RuntimeModels/Example/model.obj
 
 同一个 `ProceduralMeshComponent` 不能为不同 Section 设置不同的组件变换。如果多个返回 Mesh 的节点变换不同，却没有先烘焙变换就全部放进同一个组件，它们的位置、旋转或缩放可能不正确。
 
-<!-- 截图占位：Images/apply-node-transform.png -->
-<!-- 后续添加：![应用节点变换](Images/apply-node-transform.png) -->
-
 ## 异步加载目录
 
 当目录中的模型文件数量未知，或需要加载大量文件时，使用 `Load Runtime Mesh Directory Async`。
 
 目录扫描、文件读取、Assimp 解析和几何转换会在线程池中执行。完成的文件结果会分散到多个游戏帧回调蓝图，从而避免一次性在同一帧处理所有文件。
 
-<!-- 截图占位：Images/load-runtime-mesh-directory-async.png -->
-<!-- 后续添加：![异步加载模型目录](Images/load-runtime-mesh-directory-async.png) -->
+![Load Runtime Mesh Directory Async 节点](Images/load-runtime-mesh-directory-async.png)
+
+*目录异步节点支持递归扫描、多个扩展名过滤条件，以及每帧文件数量和游戏线程时间预算控制。*
 
 ### 输入参数
 
@@ -239,8 +236,9 @@ Load Runtime Mesh Directory Async
 | `No Static Mesh Geometry` | 场景中没有可用的三角形静态几何。 |
 | `Some Files Failed` | 目录加载已经结束，但其中至少一个文件失败。 |
 
-<!-- 截图占位：Images/error-handling.png -->
-<!-- 后续添加：![蓝图错误处理](Images/error-handling.png) -->
+![拆分 VTXRuntimeMeshLoadResult](Images/error-handling.png)
+
+*拆分加载结果后，可同时读取成功状态、错误码、详细错误文本、最终文件路径和返回的 Mesh 数组。*
 
 ## 性能建议
 
@@ -251,24 +249,3 @@ Load Runtime Mesh Directory Async
 - 虽然解析过程是异步的，但 Actor 创建和 `Create Mesh Section` 必须在游戏线程执行。
 - `Game Thread Time Budget Ms` 可以推迟后续回调，但无法打断已经开始的 Actor 创建或 Section 创建。
 - 单个超大 Mesh 在 Unreal 创建 Procedural Mesh Section 时仍可能造成单帧卡顿。必要时拆分源模型，或在加载界面期间创建。
-
-## 后续添加截图
-
-将截图放入 `Docs/Images`，使用占位注释中给出的文件名，然后把对应的注释图片行改为正常 Markdown 图片语法。例如：
-
-```markdown
-![异步加载单个模型](Images/load-runtime-mesh-async.png)
-```
-
-建议使用以下文件名：
-
-```text
-load-runtime-mesh-async.png
-load-runtime-mesh-sync.png
-create-mesh-sections.png
-apply-node-transform.png
-load-runtime-mesh-directory-async.png
-error-handling.png
-```
-
-截图时建议只保留相关蓝图节点，确保节点名称和引脚文字清晰可读，并隐藏个人文件路径或与操作无关的编辑器面板。
