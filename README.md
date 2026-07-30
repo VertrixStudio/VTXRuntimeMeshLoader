@@ -2,9 +2,28 @@
 
 VTX Runtime Mesh Loader imports triangle-based static mesh geometry from external files at runtime on Win64. It targets Unreal Engine 5.3 through 5.8 and uses the official Assimp 6.0.5 Win64 DLL.
 
+## Requirements
+
+- Windows 64-bit
+- Unreal Engine 5.3–5.8
+- The engine `ProceduralMeshComponent` plugin enabled
+
+## Installation
+
+Copy or clone this repository to:
+
+```text
+<Project>/Plugins/VTXRuntimeMeshLoader
+```
+
+The final descriptor path must be `<Project>/Plugins/VTXRuntimeMeshLoader/VTXRuntimeMeshLoader.uplugin`. Open the project and compile the source plugin for the Unreal Engine version used by that project.
+
 ## Documentation
 
-See the [Chinese Blueprint Usage Guide](Docs/USAGE.zh-CN.md) for installation notes, path examples, Blueprint flows, directory-loading settings, error handling, and performance guidance.
+- [Blueprint Usage Guide (English)](Docs/USAGE.md)
+- [蓝图使用指南（简体中文）](Docs/USAGE.zh-CN.md)
+
+The guides include path examples, Blueprint flows, directory-loading settings, error handling, performance guidance, and annotated Blueprint screenshots.
 
 ## Blueprint API
 
@@ -25,7 +44,7 @@ Each `FVTXRuntimeMeshData` contains vertices, triangle indices, normals, UV0, ve
 
 Vertices, normals, and tangents remain in mesh-local space. Apply `NodeTransform` to the component that represents that mesh, or bake it into the geometry before combining several returned meshes into one component. Optional per-vertex arrays are always expanded to match the vertex count, using zero UVs, white vertex colors, and default tangents where source data is absent.
 
-The plugin does not create a `UProceduralMeshComponent`. Blueprint code can pass the returned arrays to `Create Mesh Section Linear Color` and decide whether collision should be generated.
+The plugin does not create a `UProceduralMeshComponent`. Blueprint code can pass the returned arrays to `Create Mesh Section` and decide whether collision should be generated.
 
 ## Loading a directory without a large single-frame spike
 
